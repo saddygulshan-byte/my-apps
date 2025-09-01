@@ -1,0 +1,1604 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G Square Diagnostic Center - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 28px;
+            color: white;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--secondary);
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 60px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #777;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-icon {
+            background: var(--secondary);
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+        
+        .service-content {
+            padding: 20px;
+        }
+        
+        .service-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Appointment Section */
+        .appointment {
+            padding: 60px 0;
+            background: var(--light);
+        }
+        
+        .appointment-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: start;
+        }
+        
+        .appointment-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        /* Test List */
+        .test-list {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .test-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .test-item:hover {
+            background: #f9f9f9;
+        }
+        
+        .test-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 40px 0;
+            display: none;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu a {
+            display: block;
+            padding: 12px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .dashboard-content {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            padding: 40px 0;
+            display: none;
+        }
+        
+        .admin-controls {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filter-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            align-items: end;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .admin-table th, .admin-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .admin-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .admin-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-confirmed {
+            background-color: #e7f6e9;
+            color: #2ecc71;
+        }
+        
+        .status-pending {
+            background-color: #fef3e2;
+            color: #f39c12;
+        }
+        
+        .status-completed {
+            background-color: #e6efff;
+            color: #3498db;
+        }
+        
+        .status-cancelled {
+            background-color: #feeaea;
+            color: #e74c3c;
+        }
+        
+        /* Notifications */
+        .notifications {
+            margin-top: 30px;
+        }
+        
+        .notification-item {
+            padding: 15px;
+            border-left: 4px solid var(--secondary);
+            background: #f9f9f9;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .notification-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .notification-item.unread {
+            border-left-color: var(--accent);
+            background: #fff4f4;
+        }
+        
+        /* Reports */
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .report-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .report-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .report-body {
+            padding: 15px;
+        }
+        
+        .report-footer {
+            padding: 15px;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .close-modal {
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        /* Contact Methods */
+        .contact-methods {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .contact-method {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .contact-method.active {
+            border-bottom-color: var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .contact-method:hover {
+            background: #f9f9f9;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .toast.error {
+            background: var(--danger);
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px;
+            }
+            
+            .user-actions {
+                margin-top: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                margin-bottom: 20px;
+            }
+            
+            .appointment-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" id="logo">
+                    <i class="fas fa-clinic-medical logo-icon"></i>
+                    <h1>G Square Diagnostic Center</h1>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="nav-link active">Home</a></li>
+                        <li><a href="#services" class="nav-link">Services</a></li>
+                        <li><a href="#appointment" class="nav-link">Book Appointment</a></li>
+                        <li><a href="#admin" class="nav-link">Admin</a></li>
+                        <li><a href="#contact" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="user-actions">
+                    <button class="btn btn-outline" id="login-btn">Login</button>
+                    <button class="btn btn-primary" id="register-btn" style="margin-left: 10px;">Register</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Advanced Diagnostic Services</h2>
+                <p>G Square Diagnostic Center offers state-of-the-art diagnostic services with cutting-edge technology and expert medical professionals.</p>
+                <button class="btn btn-primary" id="hero-appointment-btn">Book an Appointment</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>We provide a wide range of diagnostic services to meet all your healthcare needs.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card" data-test="ecg">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>ECG</h3>
+                        <p>Electrocardiogram to measure the electrical activity of your heart and detect cardiac issues.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card" data-test="usg">
+                    <div class="service-icon">
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>USG</h3>
+                        <p>Ultrasound imaging for abdominal, pelvic, obstetric, and other diagnostic purposes.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card" data-test="holter">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Holter Monitoring</h3>
+                        <p>24-hour heart monitoring to detect irregular heartbeats and other cardiac conditions.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card" data-test="pft">
+                    <div class="service-icon">
+                        <i class="fas fa-lungs"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>PFT</h3>
+                        <p>Pulmonary Function Tests to evaluate how well your lungs are working.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card" data-test="blood">
+                    <div class="service-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Blood Tests</h3>
+                        <p>Complete range of blood tests including CBC, lipid profile, diabetes screening, and more.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card" data-test="pharmacy">
+                    <div class="service-icon">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Pharmacy</h3>
+                        <p>Well-stocked pharmacy with all prescribed medications and health products.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment" id="appointment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book an Appointment</h2>
+                <p>Schedule your test easily with our online booking system.</p>
+            </div>
+            
+            <div class="appointment-container">
+                <div class="appointment-form">
+                    <h3>Schedule Your Test</h3>
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="test-type">Select Test</label>
+                            <select id="test-type" class="form-control" required>
+                                <option value="">-- Select a test --</option>
+                                <option value="ecg">ECG</option>
+                                <option value="usg">USG (Ultrasound)</option>
+                                <option value="holter">Holter Monitoring</option>
+                                <option value="abpm">ABPM</option>
+                                <option value="pft">Pulmonary Function Test (PFT)</option>
+                                <option value="blood">Blood Test</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time">Preferred Time</label>
+                            <select id="time" class="form-control" required>
+                                <option value="">-- Select time --</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">01:00 PM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Book Appointment</button>
+                    </form>
+                </div>
+                
+                <div class="test-list">
+                    <h3>Available Tests</h3>
+                    <div class="test-item" data-test="ecg">
+                        <span>ECG</span>
+                        <span>Contact for pricing</span>
+                    </div>
+                    <div class="test-item" data-test="usg">
+                        <span>USG (Ultrasound)</span>
+                        <span>Contact for pricing</span>
+                    </div>
+                    <div class="test-item" data-test="holter">
+                        <span>Holter Monitoring</span>
+                        <span>Contact for pricing</span>
+                    </div>
+                    <div class="test-item" data-test="abpm">
+                        <span>ABPM</span>
+                        <span>Contact for pricing</span>
+                    </div>
+                    <div class="test-item" data-test="pft">
+                        <span>Pulmonary Function Test</span>
+                        <span>Contact for pricing</span>
+                    </div>
+                    <div class="test-item" data-test="blood">
+                        <span>Complete Blood Count</span>
+                        <span>Contact for pricing</span>
+                    </div>
+                    <div class="test-item" data-test="blood">
+                        <span>Lipid Profile</span>
+                        <span>Contact for pricing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section class="admin-panel" id="admin">
+        <div class="container">
+            <div class="section-title">
+                <h2>Admin Dashboard</h2>
+                <p>Manage appointments, patients, and communications</p>
+            </div>
+            
+            <div class="admin-controls">
+                <div class="filter-options">
+                    <div class="form-group">
+                        <label for="patient-search">Search Patients</label>
+                        <input type="text" id="patient-search" class="form-control" placeholder="Search by name, email, or phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="date-filter">Filter by Date</label>
+                        <select id="date-filter" class="form-control">
+                            <option value="">All Dates</option>
+                            <option value="today">Today</option>
+                            <option value="tomorrow">Tomorrow</option>
+                            <option value="week">This Week</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="test-filter">Filter by Test</label>
+                        <select id="test-filter" class="form-control">
+                            <option value="">All Tests</option>
+                            <option value="ecg">ECG</option>
+                            <option value="usg">USG</option>
+                            <option value="blood">Blood Test</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="status-filter">Filter by Status</label>
+                        <select id="status-filter" class="form-control">
+                            <option value="">All Statuses</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-primary" id="export-btn" style="width: 100%">Export CSV</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-content">
+                <h3>Appointment Management</h3>
+                <p id="appointment-count">Showing 4 appointments</p>
+                
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Test Type</th>
+                            <th>Date & Time</th>
+                            <th>Contact Info</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-list">
+                        <tr>
+                            <td>John Doe</td>
+                            <td>ECG</td>
+                            <td>2023-06-20 10:00 AM</td>
+                            <td>john@example.com<br>555-1234</td>
+                            <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                            <td>
+                                <button class="btn btn-primary btn-sm contact-btn" data-patient="John Doe" data-email="john@example.com" data-phone="555-1234">Contact</button>
+                                <button class="btn btn-sm view-details-btn">Details</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Jane Smith</td>
+                            <td>USG</td>
+                            <td>2023-06-21 11:30 AM</td>
+                            <td>jane@example.com<br>555-5678</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-primary btn-sm contact-btn" data-patient="Jane Smith" data-email="jane@example.com" data-phone="555-5678">Contact</button>
+                                <button class="btn btn-sm view-details-btn">Details</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Robert Johnson</td>
+                            <td>Blood Test</td>
+                            <td>2023-06-22 09:00 AM</td>
+                            <td>robert@example.com<br>555-9012</td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td>
+                                <button class="btn btn-primary btn-sm contact-btn" data-patient="Robert Johnson" data-email="robert@example.com" data-phone="555-9012">Contact</button>
+                                <button class="btn btn-sm view-details-btn">Details</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Sarah Williams</td>
+                            <td>PFT</td>
+                            <td>2023-06-23 02:00 PM</td>
+                            <td>sarah@example.com<br>555-3456</td>
+                            <td><span class="status-badge status-cancelled">Cancelled</span></td>
+                            <td>
+                                <button class="btn btn-primary btn-sm contact-btn" data-patient="Sarah Williams" data-email="sarah@example.com" data-phone="555-3456">Contact</button>
+                                <button class="btn btn-sm view-details-btn">Details</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>G Square Diagnostic Center</h3>
+                    <p>Providing quality diagnostic services with cutting-edge technology and compassionate care.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" class="nav-link">Home</a></li>
+                        <li><a href="#services" class="nav-link">Services</a></li>
+                        <li><a href="#appointment" class="nav-link">Book Appointment</a></li>
+                        <li><a href="#admin" class="nav-link">Admin</a></li>
+                        <li><a href="#contact" class="nav-link">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Medical Plaza, Health City</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@gsquarediagnostic.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 G Square Diagnostic Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter your password">
+                </div>
+                <div class="form-group">
+                    <label for="login-role">Login as</label>
+                    <select id="login-role" class="form-control">
+                        <option value="patient">Patient</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="staff">Staff</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%;" id="modal-login-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contact-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Contact <span id="contact-patient-name"></span></h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="contact-methods">
+                    <div class="contact-method active" data-method="email">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email</span>
+                    </div>
+                    <div class="contact-method" data-method="sms">
+                        <i class="fas fa-sms"></i>
+                        <span>SMS</span>
+                    </div>
+                    <div class="contact-method" data-method="notification">
+                        <i class="fas fa-bell"></i>
+                        <span>App Notification</span>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <div class="form-group">
+                        <label for="contact-subject">Subject</label>
+                        <input type="text" id="contact-subject" class="form-control" placeholder="Subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" class="form-control" rows="5" placeholder="Your message..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="message-template">Use Template</label>
+                        <select id="message-template" class="form-control">
+                            <option value="">Custom Message</option>
+                            <option value="appointment-reminder">Appointment Reminder</option>
+                            <option value="report-ready">Report Ready Notification</option>
+                            <option value="payment-reminder">Payment Reminder</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="send-message-btn">Send Message</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Details Modal -->
+    <div class="modal" id="details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Appointment Details</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label><strong>Patient Name:</strong></label>
+                    <p id="detail-name"></p>
+                </div>
+                <div class="form-group">
+                    <label><strong>Test Type:</strong></label>
+                    <p id="detail-test"></p>
+                </div>
+                <div class="form-group">
+                    <label><strong>Date & Time:</strong></label>
+                    <p id="detail-datetime"></p>
+                </div>
+                <div class="form-group">
+                    <label><strong>Contact Information:</strong></label>
+                    <p id="detail-contact"></p>
+                </div>
+                <div class="form-group">
+                    <label><strong>Status:</strong></label>
+                    <p id="detail-status"></p>
+                </div>
+                <div class="form-group">
+                    <label for="update-status">Update Status</label>
+                    <select id="update-status" class="form-control">
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="update-status-btn">Update Status</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // DOM Elements
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const heroAppointmentBtn = document.getElementById('hero-appointment-btn');
+        const bookingForm = document.getElementById('booking-form');
+        const loginModal = document.getElementById('login-modal');
+        const contactModal = document.getElementById('contact-modal');
+        const detailsModal = document.getElementById('details-modal');
+        const closeModals = document.querySelectorAll('.close-modal');
+        const modalLoginBtn = document.getElementById('modal-login-btn');
+        const sendMessageBtn = document.getElementById('send-message-btn');
+        const updateStatusBtn = document.getElementById('update-status-btn');
+        const toast = document.getElementById('toast');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const serviceCards = document.querySelectorAll('.service-card');
+        const testItems = document.querySelectorAll('.test-item');
+        const adminPanel = document.getElementById('admin');
+        const logo = document.getElementById('logo');
+        const contactButtons = document.querySelectorAll('.contact-btn');
+        const viewDetailsButtons = document.querySelectorAll('.view-details-btn');
+        const contactMethods = document.querySelectorAll('.contact-method');
+        const messageTemplate = document.getElementById('message-template');
+        const contactMessage = document.getElementById('contact-message');
+        const exportBtn = document.getElementById('export-btn');
+        const appointmentsList = document.getElementById('appointments-list');
+        const appointmentCount = document.getElementById('appointment-count');
+        
+        // Store appointments
+        let appointments = [
+            {
+                name: "John Doe",
+                test: "ECG",
+                date: "2023-06-20",
+                time: "10:00 AM",
+                email: "john@example.com",
+                phone: "555-1234",
+                status: "confirmed"
+            },
+            {
+                name: "Jane Smith",
+                test: "USG",
+                date: "2023-06-21",
+                time: "11:30 AM",
+                email: "jane@example.com",
+                phone: "555-5678",
+                status: "pending"
+            },
+            {
+                name: "Robert Johnson",
+                test: "Blood Test",
+                date: "2023-06-22",
+                time: "09:00 AM",
+                email: "robert@example.com",
+                phone: "555-9012",
+                status: "completed"
+            },
+            {
+                name: "Sarah Williams",
+                test: "PFT",
+                date: "2023-06-23",
+                time: "02:00 PM",
+                email: "sarah@example.com",
+                phone: "555-3456",
+                status: "cancelled"
+            }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAppointmentList();
+        });
+
+        // Event Listeners
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        registerBtn.addEventListener('click', () => {
+            showToast('Registration feature coming soon!');
+        });
+
+        closeModals.forEach(closeBtn => {
+            closeBtn.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+                contactModal.style.display = 'none';
+                detailsModal.style.display = 'none';
+            });
+        });
+
+        modalLoginBtn.addEventListener('click', () => {
+            const role = document.getElementById('login-role').value;
+            loginModal.style.display = 'none';
+            
+            if (role === 'admin') {
+                adminPanel.style.display = 'block';
+                showToast('Admin login successful!');
+                
+                // Update login button text
+                loginBtn.textContent = 'Logout';
+                loginBtn.addEventListener('click', logout);
+            } else {
+                showToast('Login successful!');
+            }
+        });
+
+        heroAppointmentBtn.addEventListener('click', () => {
+            document.querySelector('.nav-link[href="#appointment"]').click();
+        });
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const testType = document.getElementById('test-type').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            
+            // Create new appointment
+            const newAppointment = {
+                name,
+                test: testType,
+                date,
+                time,
+                email,
+                phone,
+                status: "pending"
+            };
+            
+            // Add to appointments array
+            appointments.push(newAppointment);
+            
+            // Update UI
+            updateAppointmentList();
+            
+            // Send SMS notification to admin
+            sendSMSNotification(newAppointment);
+            
+            showToast(`Appointment booked successfully for ${name} (${testType})!`);
+            bookingForm.reset();
+        });
+
+        // Contact buttons functionality
+        contactButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const patient = this.getAttribute('data-patient');
+                document.getElementById('contact-patient-name').textContent = patient;
+                contactModal.style.display = 'flex';
+            });
+        });
+
+        // View details buttons functionality
+        viewDetailsButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const row = this.closest('tr');
+                const cells = row.querySelectorAll('td');
+                
+                document.getElementById('detail-name').textContent = cells[0].textContent;
+                document.getElementById('detail-test').textContent = cells[1].textContent;
+                document.getElementById('detail-datetime').textContent = cells[2].textContent;
+                document.getElementById('detail-contact').textContent = cells[3].textContent;
+                document.getElementById('detail-status').textContent = cells[4].textContent;
+                
+                detailsModal.style.display = 'flex';
+            });
+        });
+
+        // Update status button
+        updateStatusBtn.addEventListener('click', function() {
+            const newStatus = document.getElementById('update-status').value;
+            const patientName = document.getElementById('detail-name').textContent;
+            
+            // Find and update appointment status
+            const appointment = appointments.find(app => app.name === patientName);
+            if (appointment) {
+                appointment.status = newStatus;
+                updateAppointmentList();
+                showToast(`Status updated to ${newStatus} for ${patientName}`);
+                detailsModal.style.display = 'none';
+            }
+        });
+
+        // Contact methods selection
+        contactMethods.forEach(method => {
+            method.addEventListener('click', function() {
+                contactMethods.forEach(m => m.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Message templates
+        messageTemplate.addEventListener('change', function() {
+            const template = this.value;
+            if (template === 'appointment-reminder') {
+                contactMessage.value = 'Dear patient, this is a reminder of your upcoming appointment at G Square Diagnostic Center. Please arrive 15 minutes early.';
+            } else if (template === 'report-ready') {
+                contactMessage.value = 'Dear patient, your test reports are now available. You can download them from your patient portal or visit our center.';
+            } else if (template === 'payment-reminder') {
+                contactMessage.value = 'Dear patient, we would like to remind you about your pending payment. Please settle at your earliest convenience.';
+            }
+        });
+
+        // Send message
+        sendMessageBtn.addEventListener('click', function() {
+            const method = document.querySelector('.contact-method.active').getAttribute('data-method');
+            showToast(`Message sent via ${method.toUpperCase()}!`);
+            contactModal.style.display = 'none';
+        });
+
+        // Export functionality
+        exportBtn.addEventListener('click', function() {
+            exportAppointmentsToCSV();
+            showToast('Appointment data exported successfully!');
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === contactModal) {
+                contactModal.style.display = 'none';
+            }
+            if (e.target === detailsModal) {
+                detailsModal.style.display = 'none';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                // Update active class
+                navLinks.forEach(nav => nav.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Scroll to section
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Service card click - auto fill test type
+        serviceCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const testType = card.getAttribute('data-test');
+                document.getElementById('test-type').value = testType;
+                document.querySelector('.nav-link[href="#appointment"]').click();
+            });
+        });
+
+        // Test item click - auto fill test type
+        testItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const testType = item.getAttribute('data-test');
+                document.getElementById('test-type').value = testType;
+            });
+        });
+
+        // Logo click - scroll to top
+        logo.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            
+            // Update active class
+            navLinks.forEach(nav => nav.classList.remove('active'));
+            document.querySelector('.nav-link[href="#home"]').classList.add('active');
+        });
+
+        // Update appointment list
+        function updateAppointmentList() {
+            appointmentsList.innerHTML = '';
+            appointmentCount.textContent = `Showing ${appointments.length} appointments`;
+            
+            appointments.forEach(appointment => {
+                const row = document.createElement('tr');
+                
+                // Determine status badge class
+                let statusClass = 'status-pending';
+                let statusText = 'Pending';
+                
+                if (appointment.status === 'confirmed') {
+                    statusClass = 'status-confirmed';
+                    statusText = 'Confirmed';
+                } else if (appointment.status === 'completed') {
+                    statusClass = 'status-completed';
+                    statusText = 'Completed';
+                } else if (appointment.status === 'cancelled') {
+                    statusClass = 'status-cancelled';
+                    statusText = 'Cancelled';
+                }
+                
+                row.innerHTML = `
+                    <td>${appointment.name}</td>
+                    <td>${appointment.test}</td>
+                    <td>${appointment.date} ${appointment.time}</td>
+                    <td>${appointment.email}<br>${appointment.phone}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <button class="btn btn-primary btn-sm contact-btn" data-patient="${appointment.name}" data-email="${appointment.email}" data-phone="${appointment.phone}">Contact</button>
+                        <button class="btn btn-sm view-details-btn">Details</button>
+                    </td>
+                `;
+                
+                appointmentsList.appendChild(row);
+            });
+            
+            // Reattach event listeners to new buttons
+            document.querySelectorAll('.contact-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const patient = this.getAttribute('data-patient');
+                    document.getElementById('contact-patient-name').textContent = patient;
+                    contactModal.style.display = 'flex';
+                });
+            });
+            
+            document.querySelectorAll('.view-details-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const cells = row.querySelectorAll('td');
+                    
+                    document.getElementById('detail-name').textContent = cells[0].textContent;
+                    document.getElementById('detail-test').textContent = cells[1].textContent;
+                    document.getElementById('detail-datetime').textContent = cells[2].textContent;
+                    document.getElementById('detail-contact').textContent = cells[3].textContent;
+                    document.getElementById('detail-status').textContent = cells[4].textContent;
+                    
+                    detailsModal.style.display = 'flex';
+                });
+            });
+        }
+
+        // Export appointments to CSV
+        function exportAppointmentsToCSV() {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Patient Name,Test Type,Date,Time,Email,Phone,Status\n";
+            
+            appointments.forEach(appointment => {
+                csvContent += `${appointment.name},${appointment.test},${appointment.date},${appointment.time},${appointment.email},${appointment.phone},${appointment.status}\n`;
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "appointments.csv");
+            document.body.appendChild(link);
+            
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Send SMS notification to admin
+        function sendSMSNotification(appointment) {
+            const adminPhone = "6005222382";
+            const message = `New appointment booked: ${appointment.name} for ${appointment.test} on ${appointment.date} at ${appointment.time}. Contact: ${appointment.phone}`;
+            
+            // In a real application, you would use an SMS API here
+            // This is a simulation of sending an SMS
+            console.log(`SMS sent to ${adminPhone}: ${message}`);
+            
+            // For demonstration purposes, we'll show a toast notification
+            showToast(`SMS notification sent to admin about ${appointment.name}'s appointment`);
+            
+            // Actual SMS integration would use code like this:
+            /*
+            // Using an SMS API like Twilio, MessageBird, or Sinch
+            fetch('https://api.smsprovider.com/send', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer YOUR_API_KEY'
+                },
+                body: JSON.stringify({
+                    to: adminPhone,
+                    message: message
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('SMS sent successfully:', data);
+            })
+            .catch(error => {
+                console.error('Error sending SMS:', error);
+            });
+            */
+        }
+
+        // Show toast notification
+        function showToast(message, isError = false) {
+            toast.textContent = message;
+            toast.className = isError ? 'toast error' : 'toast';
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Logout function
+        function logout() {
+            adminPanel.style.display = 'none';
+            loginBtn.textContent = 'Login';
+            showToast('Logged out successfully!');
+            loginBtn.removeEventListener('click', logout);
+            loginBtn.addEventListener('click', () => {
+                loginModal.style.display = 'flex';
+            });
+        }
+
+        // Set minimum date to today for appointment booking
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        const todayStr = `${yyyy}-${mm}-${dd}`;
+        document.getElementById('date').setAttribute('min', todayStr);
+    </script>
+</body>
+</html>
